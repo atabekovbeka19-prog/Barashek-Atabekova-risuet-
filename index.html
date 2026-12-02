@@ -2,81 +2,99 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Барашек рисует 🐑</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<header>
-  <h1>🐑 Барашек рисует</h1>
-  <p>Твоя волшебная мастерская творчества 💗</p>
-</header>
+  <header>
+    <h1>🐑 Барашек рисует</h1>
+    <p>Превращай фотографии в раскраски!</p>
+  </header>
 
-<nav>
-  <button data-tab="numbers">🎨 Раскраска</button>
-  <button data-tab="catalog">🌈 Цвета</button>
-  <button data-tab="drawing">🖌️ Рисование</button>
-  <button data-tab="saved">💖 Мои работы</button>
-  <button data-tab="assistant">🐑 Помощник</button>
-</nav>
+  <nav>
+    <button data-tab="numbers">🎨 Раскраска</button>
+    <button data-tab="catalog">🖍 Палитра</button>
+    <button data-tab="drawing">✏️ Рисование</button>
+    <button data-tab="saved">💖 Мои работы</button>
+    <button data-tab="assistant">🐑 Помощник</button>
+  </nav>
 
-<main>
-  <section id="numbers" class="tab active">
-    <h2>Раскраска по фотографии</h2>
-    <input type="file" id="number-image" accept="image/*">
-    <select id="number-style">
-      <option value="5">5 цветов</option>
-      <option value="8" selected>8 цветов</option>
-      <option value="12">12 цветов</option>
-    </select>
-    <button id="make-palette">Создать раскраску</button>
-    <div id="number-preview"></div>
-    <div id="number-palette"></div>
-    <div id="number-list"></div>
-    <button id="save-palette">Скачать раскраску</button>
-  </section>
+  <main>
 
-  <section id="catalog" class="tab">
-    <h2>Моя палитра 🌈</h2>
-    <input id="marker-name" placeholder="Название цвета">
-    <input id="marker-color" type="color" value="#ff69b4">
-    <button id="add-marker">Добавить цвет</button>
-    <div id="catalog-list"></div>
-  </section>
+    <section id="numbers" class="tab active">
+      <h2>Создать раскраску</h2>
+      <p>Выбери фотографию из галереи телефона.</p>
+      <input type="file" id="number-image" accept="image/*">
 
-  <section id="drawing" class="tab">
-    <h2>Свободное рисование</h2>
-    <input type="color" id="brush-color" value="#ff69b4">
-    <input type="range" id="brush-size" min="1" max="30" value="5">
-    <canvas id="canvas" width="600" height="400"></canvas>
-    <button id="eraser">Ластик</button>
-    <button id="undo">Назад</button>
-    <button id="clear-canvas">Очистить</button>
-    <button id="download-drawing">Скачать</button>
-    <button id="save-drawing">Сохранить</button>
-  </section>
+      <p>Количество цветов:</p>
+      <select id="number-style">
+        <option value="3">3 цвета</option>
+        <option value="5" selected>5 цветов</option>
+      </select>
 
-  <section id="saved" class="tab">
-    <h2>Мои рисунки 💗</h2>
-    <div id="saved-list"></div>
-  </section>
+      <button id="make-palette">Создать раскраску</button>
 
-  <section id="assistant" class="tab">
-    <h2>Умный барашек-помощник</h2>
-    <div class="sheep">🐑</div>
-    <h3>Привет! Я твой творческий друг!</h3>
-    <p>Спроси меня о цветах и рисунках 💕</p>
-    <div id="chat-messages">
-      <p class="bot-message">Привет! Что будем рисовать сегодня? 🌸</p>
-    </div>
-    <div class="chat-controls">
-      <input id="chat-input" placeholder="Напиши сообщение...">
-      <button id="chat-send">Отправить 💌</button>
-    </div>
-  </section>
-</main>
+      <canvas id="number-preview"></canvas>
 
-<script src="app.js"></script>
+      <h3>Палитра цветов</h3>
+      <div id="number-palette"></div>
+
+      <h3>Номера цветов</h3>
+      <div id="number-list"></div>
+
+      <button id="save-palette">Сохранить раскраску</button>
+    </section>
+
+    <section id="catalog" class="tab">
+      <h2>Моя палитра</h2>
+      <p>Добавляй свои любимые цвета.</p>
+
+      <input id="marker-name" type="text" placeholder="Название цвета">
+      <input id="marker-color" type="color" value="#ff0000">
+      <button id="add-marker">Добавить цвет</button>
+
+      <div id="catalog-list"></div>
+    </section>
+
+    <section id="drawing" class="tab">
+      <h2>Свободное рисование</h2>
+
+      <label>Цвет кисти:</label>
+      <input id="brush-color" type="color" value="#e85d75">
+
+      <label>Размер кисти:</label>
+      <input id="brush-size" type="range" min="1" max="40" value="8">
+
+      <canvas id="canvas" width="700" height="450"></canvas>
+
+      <button id="eraser">Ластик</button>
+      <button id="undo">Назад</button>
+      <button id="clear-canvas">Очистить</button>
+      <button id="download-drawing">Скачать рисунок</button>
+      <button id="save-drawing">Сохранить рисунок</button>
+    </section>
+
+    <section id="saved" class="tab">
+      <h2>Мои работы 💖</h2>
+      <div id="saved-list"></div>
+    </section>
+
+    <section id="assistant" class="tab">
+      <h2>Барашек-помощник 🐑</h2>
+      <p>Привет! Я помогу тебе рисовать и создавать раскраски.</p>
+
+      <div id="chat-messages">
+        <p>🐑 Привет! Давай вместе рисовать!</p>
+      </div>
+
+      <input id="chat-input" type="text" placeholder="Напиши сообщение...">
+      <button id="chat-send">Отправить</button>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
 </body>
 </html>
