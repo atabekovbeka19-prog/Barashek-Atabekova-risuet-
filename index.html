@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff4e8">
+  <meta name="description" content="Барашек рисует — бесплатный помощник для любителей раскрасок и маркеров.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/sheep.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/sheep.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>Барашек рисует</title>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="assets/sheep.svg" alt=""><div><h1>Барашек рисует</h1><p>Твой уютный помощник для раскрасок</p></div></div>
+    <span class="free">БЕСПЛАТНО</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div><span class="eyebrow">ТВОРЧЕСТВО НАЧИНАЕТСЯ ЗДЕСЬ</span>
+      <h2>Подбери маркеры<br>к своей раскраске</h2>
+      <p>Добавь фото страницы, укажи цветовой код и найди похожий оттенок среди своих маркеров.</p></div>
+      <img class="hero-sheep" src="assets/sheep.svg" alt="Барашек">
+    </section>
+
+    <nav class="tabs" aria-label="Разделы">
+      <button class="tab active" data-tab="match">Подбор цвета</button>
+      <button class="tab" data-tab="collection">Мои маркеры</button>
+      <button class="tab" data-tab="saved">Мои страницы</button>
+    </nav>
+
+    <section id="match" class="panel">
+      <h2>1. Добавь страницу</h2>
+      <p class="muted">Выбери фотографию раскраски из галереи или сделай снимок.</p>
+      <label class="upload" for="photo">
+        <span class="upload-icon">＋</span><strong>Выбрать фотографию</strong><small>JPG, PNG или HEIC (если браузер поддерживает)</small>
+      </label>
+      <input id="photo" type="file" accept="image/*" capture="environment" hidden>
+      <div id="preview-wrap" class="preview-wrap" hidden>
+        <img id="preview" alt="Загруженная страница">
+        <button id="remove-photo" class="small secondary">Убрать фото</button>
+      </div>
+
+      <div class="rule"></div>
+      <h2>2. Введи код цвета</h2>
+      <p class="muted">Например, YR3, 105 или любой код из твоей раскраски.</p>
+      <div class="code-row"><input id="color-code" maxlength="24" placeholder="Например, YR3" autocomplete="off"><button id="find-color" class="primary">Найти маркер</button></div>
+      <div id="match-result" class="result muted">Результат подбора появится здесь.</div>
+      <p class="hint">Подсказка: автоматическое распознавание напечатанных кодов по фото пока не включено — код можно ввести вручную. Так подбор работает без платных сервисов.</p>
+    </section>
+
+    <section id="collection" class="panel" hidden>
+      <h2>Моя коллекция маркеров</h2>
+      <p class="muted">Добавь свои маркеры, чтобы приложение могло искать похожие цвета.</p>
+      <div class="form-grid">
+        <label>Бренд<input id="brand" placeholder="Например, Ohuhu"></label>
+        <label>Название / код<input id="marker-name" placeholder="Например, YR3"></label>
+        <label>Цвет<input id="marker-color" type="color" value="#f39a54"></label>
+      </div>
+      <button id="add-marker" class="primary full">Добавить маркер</button>
+      <div id="marker-list" class="marker-list"></div>
+    </section>
+
+    <section id="saved" class="panel" hidden>
+      <h2>Мои страницы</h2>
+      <p class="muted">Сохраняй фотографии страниц на этом устройстве.</p>
+      <div id="saved-list" class="saved-list"><p class="muted">Пока ничего не сохранено.</p></div>
+      <p class="hint">Фотографии и коллекция хранятся только в этом браузере на этом устройстве.</p>
+    </section>
+
+    <section class="note">
+      <strong>🐑 Маленькими шагами — к большой коллекции!</strong>
+      <p>Приложение бесплатное. Сейчас это первая версия: фото, ручной подбор по коду и личная коллекция маркеров.</p>
+    </section>
+  </main>
+  <footer>«Барашек рисует» · Бесплатный проект для творчества</footer>
+  <script src="app.js"></script>
+</body>
+</html>
